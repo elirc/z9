@@ -54,3 +54,12 @@ Safer approach:
 - keep repository interfaces
 - implement one module with demo-backed repository first
 - then add Prisma-backed repository behind the same service boundary
+
+## Verification note
+
+The "Repo Status" lines above record what passed when this handoff was written; no command output is committed, so re-run `npm run lint`, `npm run build` and `npm test` before relying on them.
+
+## Two fixes worth doing before the clients slice
+
+1. Map `ZodError` to 400 in `src/lib/api/responses.ts` so the new `/api/clients` routes start with correct error semantics. **Check:** an invalid login body returns 400.
+2. Extract the client scoping in `src/modules/dashboard/service.ts:13-14` into a shared helper so `/api/clients` reuses it. **Check:** the dashboard tests still pass unchanged.

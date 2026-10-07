@@ -58,6 +58,14 @@ npm run build
 npm test
 ```
 
+Demo logins (from `src/lib/demo/state.ts:164-184`, all with password `Password123!`): `admin@opsportal.dev` (ADMIN), `ops@opsportal.dev` (TEAM_MEMBER), `client@northstar.dev` (CLIENT).
+
+## Known Issues Worth Studying
+
+- Invalid request bodies return 500 instead of 400: `errorResponse` handles only `AppError` (`src/lib/api/responses.ts:9-30`), and `parseJsonBody` lets Zod errors escape (`src/lib/api/route-helpers.ts:10`).
+- Sessions are stored in a module-level `Map` (`src/lib/auth/session.ts:20`), so a server restart signs everyone out and multiple server processes would not share sessions.
+- Demo passwords are compared in plain text (`src/modules/auth/service.ts:13`); the Prisma `User` model expects a hash (`prisma/schema.prisma:150`).
+
 Production database work later:
 
 1. add the Prisma PostgreSQL adapter packages
